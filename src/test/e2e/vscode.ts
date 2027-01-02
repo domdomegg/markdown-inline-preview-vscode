@@ -39,6 +39,8 @@ export const test = base.extend<Fixtures>({
 					'--skip-welcome',
 					'--skip-release-notes',
 					'--no-sandbox',
+					// Lets this run on Linux without a display, e.g. in CI. Has no effect on other platforms
+					'--ozone-platform=headless',
 				],
 			});
 			closeCallbacks.push(async () => app.close());
