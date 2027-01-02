@@ -162,8 +162,18 @@ export class Decorator {
 			this.linkProvider.triggerUpdate();
 		}
 
-		decorationMap.forEach((ranges, decorationType) => {
-			this.activeEditor!.setDecorations(decorationType, ranges);
+		// Set every type, including those with no ranges, so stale decorations are cleared
+		[
+			this.hideDecorationType,
+			this.defaultColorDecorationType,
+			this.xxlTextDecorationType,
+			this.xlTextDecorationType,
+			this.lTextDecorationType,
+			this.URIDecorationType,
+			this.spaceAfterDecorationType,
+			this.horizontalLineDecorationType,
+		].forEach((decorationType) => {
+			this.activeEditor!.setDecorations(decorationType, decorationMap.get(decorationType) ?? []);
 		});
 	}
 
