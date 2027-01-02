@@ -16,7 +16,9 @@ type Fixtures = {
 
 export const test = base.extend<Fixtures>({
 	// eslint-disable-next-line no-empty-pattern
-	async openMarkdown({}, provide) {
+	async openMarkdown({}, provide, testInfo) {
+		testInfo.skip(!process.env.CI, 'End-to-end tests open VS Code windows, so only run by default in CI. Set CI=true to run them locally.');
+
 		const executablePath = await downloadAndUnzipVSCode();
 		// Kept short, as VS Code creates a socket in here and socket paths have a length limit
 		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'mip-'));

@@ -86,13 +86,12 @@
     }
   },
   "scripts": {
-    "test": "echo 'Run tests using the `Run and Debug` preset in VS Code instead.'",
+    "test": "echo 'Run unit tests using the `Run and Debug` preset in VS Code instead.' && playwright test src/test/e2e --timeout 120000",
     "lint": "eslint .",
     "clean": "rm -rf dist",
     "watch": "tsc --project tsconfig.build.json --watch",
     "build": "tsc --project tsconfig.build.json && vsce package --out dist/extension.vsix",
-    "deploy:prod": "npm run clean && npm run build && vsce publish --packagePath dist/extension.vsix --pat $AZURE_DEVOPS_TOKEN && ovsx publish dist/extension.vsix --pat $OPEN_VSX_TOKEN",
-    "test:e2e": "playwright test src/test/e2e --timeout 120000"
+    "deploy:prod": "npm run clean && npm run build && vsce publish --packagePath dist/extension.vsix --pat $AZURE_DEVOPS_TOKEN && ovsx publish dist/extension.vsix --pat $OPEN_VSX_TOKEN"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
